@@ -121,9 +121,14 @@ class BinancePm(BinanceAPI):
         url_path = '/papi/v1/auto-collection'
         return self.sign_request('POST', url_path)
 
-    def post_asset_collection(self, asset):
+    def post_asset_collection(self, asset, amount=None, future_type=None):
         url_path = '/papi/v1/asset-collection'
-        return self.sign_request('POST', url_path, {'asset': asset})
+        payload = {'asset': asset}
+        if amount is not None:
+            assert future_type in ['UM', 'CM', 'OPTION'], 'future type must be UM, CM or OPTION'
+            payload['amount'] = amount
+            payload['futureType'] = future_type
+        return self.sign_request('POST', url_path, payload)
 
     def post_bnb_transfer(self, amount, transfer_side):
         url_path = '/papi/v1/bnb-transfer'
